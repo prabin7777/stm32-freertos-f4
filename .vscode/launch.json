@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "OpenOCD GDB (FreeRTOS)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "configFiles": ["openocd.cfg"],
+            "executable": "${workspaceFolder}/build/freertos-f4.elf",
+            "runToEntryPoint": "main",
+            "rtos": "FreeRTOS",
+            "showDevDebugOutput": "none",
+            "preLaunchTask": "build"
+        },
+        {
+            "name": "GDB-MI (attach running OpenOCD)",
+            "type": "cortex-debug",
+            "request": "attach",
+            "servertype": "external",
+            "gdbTarget": "localhost:3333",
+            "executable": "${workspaceFolder}/build/freertos-f4.elf",
+            "rtos": "FreeRTOS"
+        }
+    ]
+}
